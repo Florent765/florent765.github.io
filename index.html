@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Florent Delorme — machine learning research and engineering. Retrieval, efficient LLM inference, distributed training, and low-latency systems.">
+  <meta name="theme-color" content="#111410">
+  <title>Florent Delorme · ML Research & Engineering</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#about">Skip to content</a>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="monogram" href="#about" aria-label="Florent Delorme home">fd<span>.</span></a>
+    <div class="identity"><a class="name" href="#about">Florent Delorme</a><p>ML research & engineering</p><p class="location">Marseille, France</p></div>
+    <nav aria-label="Main navigation">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#projects">Selected projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="socials"><a href="https://github.com/florent765">GitHub</a><a href="https://www.linkedin.com/in/florent">LinkedIn</a><a href="mailto:flo.delorme13@gmail.com">Email</a></div>
+    <a class="cv-link" href="resume.html">View résumé <span class="file-label">CV</span></a>
+    <div class="sidebar-bottom"><span>Always experimenting.</span><button id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 13.3A8.5 8.5 0 0 1 10.7 3.5a8.5 8.5 0 1 0 9.8 9.8Z"/></svg></button></div>
+  </aside>
+  <main>
+    <section id="about" class="intro">
+      <p class="eyebrow">MACHINE LEARNING · SYSTEMS · RESEARCH</p>
+      <p class="hero-name">Florent Delorme</p><h1>Thinking in models.<br>Building in <em>systems.</em></h1>
+      <p class="lead">Machine learning research & engineering,<br>from representation learning to the GPU.</p><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 720 160" fill="none"><defs><pattern id="cells" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="currentColor" stroke-opacity=".19"/></pattern></defs><rect x="1" y="1" width="718" height="158" fill="url(#cells)"/><g stroke="currentColor"><path d="M40 100L120 40L200 100L120 140Z M40 100V60L120 10L200 60V100 M120 40V10 M120 140V100L40 60 M120 100L200 60"/><path d="M240 80H300 M420 80H480" stroke-dasharray="4 6"/><rect x="300" y="30" width="120" height="100" rx="4"/><path d="M320 50H400 M320 70H380 M320 90H390 M320 110H360" stroke-width="4" opacity=".55"/><path d="M480 110L510 80L535 95L560 55L590 70L620 25L650 45L680 15" stroke-width="2"/><path d="M480 130H690 M480 130V15" opacity=".3"/></g></svg><div class="art-caption"><span>REPRESENTATIONS</span><span>COMPUTE</span><span>EXPERIMENTS</span></div></div>
+      <div class="bio"><p>I’m a final-year engineering student at <a href="https://www.centrale-mediterranee.fr/">Centrale Méditerranée</a>, studying mathematics and computer science. My interests span representation learning, large language models, and efficient computing.</p>
+      <p>Previously, I worked on commerce foundation models and retrieval at <a href="#criteo">Criteo AI Lab</a>, and production ML pipelines at <a href="#gojob">Gojob</a>. Outside of internships, I build GPU kernels, run controlled pretraining experiments, and work on low-latency C++ systems.</p></div>
+      <div class="availability"><span class="availability-mark" aria-hidden="true"></span><p>Open to ML research, engineering & SWE opportunities<br><strong>From April 2027 · Internship or graduate role</strong></p><a href="mailto:flo.delorme13@gmail.com">Get in touch</a></div>
+    </section>
+    <section id="projects">
+      <div class="section-heading"><h2>Selected projects</h2><span>Ideas, implemented.</span></div>
+      <article class="project">
+        <div class="project-visual cache" aria-hidden="true"><div class="visual-label">KV CACHE / GPU MEMORY</div><div class="memory-row"><span>BF16</span><div class="memory-bar baseline"></div></div><div class="memory-row"><span>INT8 / 3b</span><div class="memory-bar compressed"></div></div><div class="visual-stat">2.78×<small>smaller KV cache</small></div></div>
+        <div class="project-copy"><p class="category">ML SYSTEMS</p><h3>GPU-native KV-cache compression</h3><p>Fused Triton attention kernels that consume INT8 keys and packed 3-bit values directly, without reconstructing the KV cache in GPU memory.</p><p class="result">8K-context Qwen3-8B inference at batch 4 on a 24 GB RTX 4090, where the BF16 baseline ran out of memory.</p><div class="tags"><span>Triton</span><span>LLM inference</span><span>Quantization</span></div><details><summary>Technical details</summary><p>Tensor-Core QK products, online softmax, split-KV reduction, and grouped-query attention. Matched BF16 on 60/60 held-out retrieval cases, with at most 0.0055 nats/token mean continuation NLL increase across 2K/8K prefixes.</p></details></div>
+      </article>
+      <article class="project">
+        <div class="project-visual mup" aria-hidden="true"><div class="visual-label">PRETRAINING / PARAMETERIZATION</div><div class="widths"><div><i></i><span>width w</span></div><b>µP</b><div><i></i><span>width 4w</span></div></div><div class="visual-stat">34<small>controlled experiments</small></div></div>
+        <div class="project-copy"><p class="category">DEEP LEARNING</p><h3>Scaling with µP</h3><p>A decoder-only Transformer and PyTorch pretraining pipeline to study hyperparameter transfer across model widths.</p><p class="result">Validated learning-rate transfer across a 4× width increase, with no gradient clipping under µP across three seeds.</p><div class="tags"><span>PyTorch</span><span>Pretraining</span><span>Optimization</span></div><details><summary>Technical details</summary><p>Integrated µP initialization and optimizer scaling. Standard parameterization incurred a 0.96 nats/token transfer penalty and clipped gradients on 67–76% of updates, compared with 0% under µP.</p></details></div>
+      </article>
+      <article class="project">
+        <div class="project-visual orderbook" aria-hidden="true"><div class="visual-label">MARKET DATA / C++20</div><div class="book"><div><i style="width:37%"></i><i style="width:66%"></i><i style="width:81%"></i><i style="width:54%"></i></div><div><i style="width:42%"></i><i style="width:60%"></i><i style="width:85%"></i><i style="width:70%"></i></div></div><div class="visual-stat">493 ns<small>p99 engine latency</small></div></div>
+        <div class="project-copy"><p class="category">SYSTEMS & QUANTITATIVE RESEARCH</p><h3>From market data to microstructure</h3><p>A zero-copy C++20 limit order book engine for raw ITCH 5.0 feeds, paired with a study of 100 ms price prediction.</p><p class="result">8.3M messages per second. Validated bit-exact across 368M messages.</p><div class="tags"><span>C++20</span><span>Low latency</span><span>Time series</span></div><details><summary>Technical details</summary><p>Lock-free SPSC queues and profiling-guided tuning. On 5M+ order-book events with purged/embargoed splits, a gradient-boosted tree reached 0.45 Spearman IC on event-triggered samples, outperforming linear and CNN-LSTM baselines.</p></details></div>
+      </article>
+      <p class="project-note">More code and experiments on <a href="https://github.com/florent765">GitHub</a>.</p>
+    </section>
+    <section id="experience">
+      <div class="section-heading"><h2>Experience</h2><span>From research to production</span></div>
+      <article class="timeline-entry" id="criteo"><div class="timeline-meta"><span>Mar — Aug 2026</span><span>Paris, France</span></div><div><h3>Criteo AI Lab</h3><p class="role">Machine Learning Research Intern · Core Embeddings</p><ul><li>Investigated data exhaustion in a commerce foundation model through LoRA/full fine-tuning, warm-start, and loss ablations, using DDP training on B200 clusters.</li><li>Built a multi-task retrieval pipeline over 10M pairs with graded relevance and hard negatives, producing the best-performing bi-encoder and improving Recall@100 by 5%.</li><li>Built a production-aligned evaluation framework and fine-tuned Qwen3.5-9B to 82.5% agreement with Gemini for labeling at scale.</li></ul></div></article>
+      <article class="timeline-entry" id="gojob"><div class="timeline-meta"><span>Sep — Dec 2025</span><span>Aix-en-Provence, France</span></div><div><h3>Gojob</h3><p class="role">Data Scientist Intern</p><ul><li>Deployed an LLM-based résumé extraction pipeline, reducing inference cost by 10× while producing structured features for downstream models.</li><li>Productionized low-latency ML workflows with Python, Docker, and Vertex AI/Kubeflow, including automated data validation.</li></ul></div></article>
+    </section>
+    <section id="education"><div class="section-heading"><h2>Education</h2></div><article class="timeline-entry"><div class="timeline-meta"><span>2023 — 2027</span></div><div><h3>Centrale Méditerranée</h3><p class="role">Master of Engineering · Mathematics & Computer Science</p><p>Probability & statistics, optimization, stochastic calculus, game theory, and deep learning.</p></div></article><article class="timeline-entry"><div class="timeline-meta"><span>2021 — 2023</span></div><div><h3>Lycée Thiers</h3><p class="role">Classes préparatoires aux grandes écoles</p><p>Intensive study in mathematics, physics, and computer science.</p></div></article></section>
+    <section id="toolkit"><div class="section-heading"><h2>Tools I work with</h2></div><dl class="toolkit"><dt>Languages</dt><dd>Python · C++ · CUDA (beginner)</dd><dt>Machine learning</dt><dd>PyTorch · Triton · Transformers · Lightning · DDP</dd><dt>Infrastructure</dt><dd>Docker · Linux · GCP / Vertex AI · Kubeflow · Ray · MLflow · PySpark</dd></dl></section>
+    <section id="contact"><p class="eyebrow">LET’S TALK</p><h2>Interesting problems welcome.</h2><p>I’m looking for opportunities to work on machine learning, efficient computing, and challenging engineering problems.</p><a class="email" href="mailto:flo.delorme13@gmail.com">flo.delorme13@gmail.com</a><p class="beyond">Away from the keyboard: calisthenics, climbing, football, poker, and esports. Previously top 0.1% in Overwatch in Europe.</p></section>
+    <footer><span>© <span id="year">2026</span> Florent Delorme</span><a href="#about">Back to top</a></footer>
+  </main>
+</div>
+</body>
+</html>
